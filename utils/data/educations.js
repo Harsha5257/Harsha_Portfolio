@@ -1,10 +1,10 @@
 export const educations = [
   {
     id: 1,
-    title: "Berozgaar",
-    duration: "2003-Present",
-    institution: "TMH",
-    activity: "Kyu batau."
+    title: "XXXXXX",
+    duration: "20XX",
+    institution: "YYYY",
+    activity: "ZZZZ."
   },
   {
     id: 2,
