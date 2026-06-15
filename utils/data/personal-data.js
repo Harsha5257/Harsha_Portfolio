@@ -13,5 +13,5 @@ export const personalData = {
   stackOverflow: '',
   hackerrank: "https://www.hackerrank.com/profile/priyaharsha2020",
   devUsername: "",
-  resume: "https://drive.google.com/file/d/1X_u0mclXPa2a536M2qNOdDMkDuK7h2eF/view?usp=sharing"
+  resume: "https://drive.google.com/file/d/1lflnc7qqKeRK2oRJijWvDz54UzEHBz20/view?usp=sharing"
 }

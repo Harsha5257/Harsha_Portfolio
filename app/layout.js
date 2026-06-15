@@ -9,6 +9,11 @@ import "./css/card.scss";
 import "./css/globals.scss";
 const quicksand = Quicksand({ subsets: ["latin"] });
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata = {
   title: "Harsha Priya-AI ML Enthusiast",
   description:
@@ -20,7 +25,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={quicksand.className}>
         <ToastContainer />
-        <main className="min-h-screen relative mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-white">
+        <main className="min-h-screen relative mx-auto px-4 sm:px-6 md:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-white">
           <Navbar />
           {children}
           <ScrollToTop />

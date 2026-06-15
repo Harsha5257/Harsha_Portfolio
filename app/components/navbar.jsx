@@ -1,42 +1,94 @@
-// @flow strict
-import Link from "next/link";
+'use client';
 
+import { useState } from 'react';
+import Link from 'next/link';
+import { RiMenu3Fill, RiCloseFill } from 'react-icons/ri';
 
 function Navbar() {
-  return (
-    <nav className="sticky top-0 z-[9999] bg-[#0d1224]/60 backdrop-blur">
-      <div className="flex items-center justify-center py-5">
-        <div className="flex flex-shrink-0 items-center">
-        </div>
+  const [isOpen, setIsOpen] = useState(false);
 
-        <ul className="flex w-full flex-row items-center justify-center space-x-4 text-sm" id="navbar-default">
-          <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#about">
-              <div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">ABOUT</div>
+  const toggleMenu = () => setIsOpen(!isOpen);
+
+  const menuItems = [
+    { label: 'ABOUT', href: '/#about' },
+    { label: 'SKILLS', href: '/#skills' },
+    { label: 'PROJECTS', href: '/#projects' },
+    { label: 'EXPERIENCES', href: '/#experience' },
+    { label: 'CERTIFICATIONS', href: '/#certificate' },
+    { label: 'PUBLICATIONS', href: '/#publications' },
+    { label: 'EDUCATION', href: '/#education' },
+  ];
+
+  return (
+    <nav className="sticky top-0 z-[9999] bg-[#0d1224]/75 border-b border-violet-500/10 backdrop-blur-md">
+      <div className="py-5">
+        <div className="flex items-center justify-between">
+          {/* Brand Logo */}
+          <div className="flex-shrink-0">
+            <Link href="/" className="bg-gradient-to-r from-pink-500 to-violet-600 bg-clip-text text-xl font-bold tracking-wider text-transparent hover:from-violet-600 hover:to-pink-500 transition-all duration-300">
+              HARSHA PRIYA
             </Link>
-          </li>
-          <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#skills"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">SKILLS</div></Link>
-          </li>
-          <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#projects"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">PROJECTS</div></Link>
-          </li>
-          <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#experience"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">EXPERIENCES</div></Link>
-          </li>
-          <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#certificate"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">CERTIFICATIONS</div></Link>
-          </li>
-          <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#publications"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">PUBLICATIONS</div></Link>
-          </li>
-          <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#education"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">EDUCATION</div></Link>
-          </li>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden lg:block">
+            <ul className="flex items-center space-x-2 text-sm font-medium">
+              {menuItems.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    className="rounded-md px-3 py-2 text-sm font-medium text-white transition-colors duration-300 hover:text-pink-600 outline-none"
+                    href={item.href}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="flex lg:hidden">
+            <button
+              onClick={toggleMenu}
+              type="button"
+              className="inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-[#1a1443]/40 hover:text-white focus:outline-none transition-all duration-300"
+              aria-controls="mobile-menu"
+              aria-expanded={isOpen}
+            >
+              <span className="sr-only">Open main menu</span>
+              {isOpen ? (
+                <RiCloseFill className="block h-6 w-6 text-pink-500" aria-hidden="true" />
+              ) : (
+                <RiMenu3Fill className="block h-6 w-6 text-[#16f2b3]" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Dropdown */}
+      <div
+        className={`lg:hidden transition-all duration-300 ease-in-out ${
+          isOpen ? 'max-h-screen opacity-100 py-4 border-t border-[#1a1443]/60' : 'max-h-0 opacity-0 overflow-hidden'
+        } bg-[#0d1224]/95 backdrop-blur-xl`}
+        id="mobile-menu"
+      >
+        <ul className="space-y-2 px-4 pb-3 pt-2 text-center">
+          {menuItems.map((item) => (
+            <li key={item.label}>
+              <Link
+                onClick={() => setIsOpen(false)}
+                className="block rounded-md px-3 py-3 text-base font-semibold text-white hover:bg-gradient-to-r hover:from-pink-500/10 hover:to-violet-600/10 hover:text-pink-500 transition-all duration-200"
+                href={item.href}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </nav>
   );
-};
+}
 
 export default Navbar;

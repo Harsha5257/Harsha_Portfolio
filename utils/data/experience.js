@@ -1,13 +1,13 @@
 export const experiences = [
   {
     id: 1,
-    title: 'Apprenticeship',
+    title: 'AI Strategy and Business Intelligence Intern',
     company: "CSRBOX",
-    duration: "(July 2025 - Present)",
+    duration: "(March 2026 - April 2026)",
     skills: [
       { id: 'csr-python', name: 'Python' },
-      { id: 'csr-sql', name: 'SQL' },
-      { id: 'csr-powerbi', name: 'Power BI' },
+      { id: 'csr-aiagents', name: 'RAG' },
+      { id: 'csr-lang', name: 'Langraph' },
       { id: 'csr-analysis', name: 'Data Analysis' }
     ]
   },

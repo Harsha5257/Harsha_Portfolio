@@ -48,25 +48,25 @@ function ContactSection() {
               </span>
             </p>
           </div>
-          <div className="mt-8 lg:mt-16 flex items-center gap-5 lg:gap-10">
+          <div className="mt-8 lg:mt-16 flex flex-wrap items-center gap-3 sm:gap-5 lg:gap-10">
             <Link target="_blank" href={personalData.github}>
-              <span className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer inline-flex">
-                <BsGithub size={36} />
+              <span className="bg-[#8b98a5] p-2.5 sm:p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer inline-flex">
+                <BsGithub className="w-6 h-6 sm:w-9 sm:h-9" />
               </span>
             </Link>
             <Link target="_blank" href={personalData.linkedIn}>
-              <span className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer inline-flex">
-                <BsLinkedin size={36} />
+              <span className="bg-[#8b98a5] p-2.5 sm:p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer inline-flex">
+                <BsLinkedin className="w-6 h-6 sm:w-9 sm:h-9" />
               </span>
             </Link>
             <Link target="_blank" href={personalData.hackerrank}>
-              <span className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer inline-flex">
-                <SiHackerrank size={36} />
+              <span className="bg-[#8b98a5] p-2.5 sm:p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer inline-flex">
+                <SiHackerrank className="w-6 h-6 sm:w-9 sm:h-9" />
               </span>
             </Link>
             <Link target="_blank" href={personalData.twitter}>
-              <span className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer inline-flex">
-                <FaXTwitter size={36} />
+              <span className="bg-[#8b98a5] p-2.5 sm:p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer inline-flex">
+                <FaXTwitter className="w-6 h-6 sm:w-9 sm:h-9" />
               </span>
             </Link>
           </div>

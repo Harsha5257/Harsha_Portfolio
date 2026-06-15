@@ -12,9 +12,16 @@
   }
 }
 
+/* Prevent horizontal overflow on all viewports */
+html,
 body {
+  overflow-x: hidden;
   color: rgb(var(--foreground-rgb));
   background-color: #141d3d;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
 }
 
 #sticky-card-1 {
@@ -34,13 +41,25 @@ body {
 }
 
 .sticky-card {
-  // padding-top: calc(var(--index) * 2.5rem);
   top: calc(var(--index) * 4rem);
+}
+
+/* On smaller screens, reduce sticky card stacking offset */
+@media (max-width: 767px) {
+  .sticky-card {
+    top: calc(var(--index) * 2.5rem);
+  }
 }
 
 html {
   scroll-padding-top: 80px;
   scroll-behavior: smooth;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 60px;
+  }
 }
 
 /* Reduce navbar height */
@@ -56,4 +75,10 @@ nav.sticky.top-0 .py-5 {
 /* Keep project section title below navbar */
 #projects .sticky {
   top: 4rem;
+}
+
+@media (max-width: 767px) {
+  #projects .sticky {
+    top: 2.5rem;
+  }
 }
