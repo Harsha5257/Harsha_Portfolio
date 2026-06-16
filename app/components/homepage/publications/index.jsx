@@ -38,12 +38,12 @@ function Publications() {
                   height={200}
                   className="absolute bottom-0 opacity-80 pointer-events-none"
                 />
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="text-violet-500 transition-all duration-300 hover:scale-125">
+                <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                  <div className="flex items-start gap-4 flex-1">
+                    <div className="text-violet-500 transition-all duration-300 hover:scale-125 flex-shrink-0 mt-1">
                       <BsBook size={32} />
                     </div>
-                    <div>
+                    <div className="flex flex-col gap-1">
                       <p className="text-base sm:text-xl font-medium uppercase">
                         {pub.title}
                       </p>
@@ -56,11 +56,11 @@ function Publications() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 w-full lg:w-auto justify-end">
                     <p className="text-xs sm:text-sm text-[#16f2b3] whitespace-nowrap">
                       {pub.publicationDate}
                     </p>
-                    {pub.url && (
+                    {pub.url && pub.url.trim() !== '' && (
                       <a
                         href={pub.url}
                         target="_blank"
@@ -74,7 +74,7 @@ function Publications() {
                 </div>
 
                 {pub.description && (
-                  <div className="mt-3 text-xs sm:text-sm text-[#d3d8e8]">
+                  <div className="mt-5 text-sm text-[#d3d8e8] text-justify">
                     {pub.description}
                   </div>
                 )}

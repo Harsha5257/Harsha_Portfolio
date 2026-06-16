@@ -21,7 +21,7 @@ function Navbar() {
 
   return (
     <nav className="sticky top-0 z-[9999] bg-[#0d1224]/75 border-b border-violet-500/10 backdrop-blur-md">
-      <div className="py-5">
+      <div className="mx-auto px-4 sm:px-6 md:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] py-5">
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
           <div className="flex-shrink-0">

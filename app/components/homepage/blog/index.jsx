@@ -1,8 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { useMemo, useState } from 'react';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { useMemo } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { EffectCoverflow, Pagination, Navigation, Autoplay } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/effect-coverflow';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
 
 function Blog() {
   // Update these entries with your real certificate images and details.
@@ -132,16 +137,6 @@ function Blog() {
     []
   );
 
-  const [current, setCurrent] = useState(0);
-
-  const prevSlide = () => {
-    setCurrent((p) => (p - 1 + certificates.length) % certificates.length);
-  };
-
-  const nextSlide = () => {
-    setCurrent((p) => (p + 1) % certificates.length);
-  };
-
   return (
     <div id='certificate' className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]">
       {/* section ambient glow */}
@@ -163,76 +158,57 @@ function Blog() {
         </div>
       </div>
 
-      {/* Slideshow with external navigation buttons */}
-      <div className="relative mx-auto w-full max-w-5xl px-4 sm:px-6">
+      {/* Modern Swiper Carousel */}
+      <div className="relative mx-auto w-full px-4 sm:px-6 lg:px-12">
         {/* background glow behind the slideshow */}
         <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
           <div className="h-64 w-64 rounded-full bg-violet-500/20 blur-3xl" />
         </div>
 
-        <div className="flex items-center gap-3 sm:gap-4">
-          {/* Prev button - outside the image */}
-          <button
-            aria-label="Previous certificate"
-            onClick={prevSlide}
-            className="shrink-0 rounded-full bg-[#0f1430]/70 p-2.5 text-white shadow-[0_0_20px_rgba(139,92,246,0.35)] ring-1 ring-violet-500/40 transition hover:bg-violet-600/70"
-          >
-            <FaChevronLeft />
-          </button>
+        <Swiper
+          effect={'coverflow'}
+          grabCursor={true}
+          centeredSlides={true}
+          slidesPerView={'auto'}
+          loop={true}
+          autoplay={{
+            delay: 3500,
+            disableOnInteraction: false,
+          }}
+          coverflowEffect={{
+            rotate: 25,
+            stretch: 0,
+            depth: 150,
+            modifier: 1.5,
+            slideShadows: true,
+          }}
+          pagination={{ clickable: true, dynamicBullets: true }}
+          navigation={true}
+          modules={[EffectCoverflow, Pagination, Navigation, Autoplay]}
+          className="w-full py-10"
+        >
+          {certificates.map((item, idx) => (
+            <SwiperSlide key={idx} className="max-w-[280px] sm:max-w-md md:max-w-lg lg:max-w-xl">
+              <div className="group relative mx-auto h-64 sm:h-80 md:h-[420px] w-full bg-gradient-to-br from-[#0e1430] to-[#1b203e] flex items-center justify-center rounded-2xl overflow-hidden border border-[#1d293a] shadow-2xl transition-all duration-300">
+                <Image
+                  src={item.src}
+                  alt={`Certificate ${idx + 1} - ${item.title}`}
+                  fill
+                  className="object-contain p-2"
+                  sizes="(max-width: 768px) 100vw, 900px"
+                />
 
-          {/* Slider container */}
-          <div className="relative flex-1 overflow-hidden rounded-xl border border-[#1d293a] bg-[#121735]/60 backdrop-blur">
-            <div
-              className="flex transition-transform duration-500 ease-in-out"
-              style={{ transform: `translateX(-${current * 100}%)` }}
-            >
-              {certificates.map((item, idx) => (
-                <div key={idx} className="w-full flex-shrink-0">
-                  <div className="group relative mx-auto h-64 sm:h-80 md:h-[420px] w-full bg-gradient-to-br from-[#0e1430] to-[#1b203e] flex items-center justify-center">
-                    <Image
-                      src={item.src}
-                      alt={`Certificate ${idx + 1} - ${item.title}`}
-                      fill
-                      className="object-contain drop-shadow-[0_0_30px_rgba(139,92,246,0.45)]"
-                      sizes="(max-width: 768px) 100vw, 900px"
-                    />
-
-                    {/* Hover overlay with metadata */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b102a]/80 via-[#0b102a]/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <h3 className="text-white text-lg sm:text-xl font-semibold">{item.title}</h3>
-                      <p className="text-violet-200 text-xs sm:text-sm mt-1">Issued by {item.issuer}</p>
-                      <p className="text-[#d3d8e8] text-xs sm:text-sm mt-2 line-clamp-3">{item.description}</p>
-                    </div>
-                  </div>
+                {/* Hover overlay with metadata */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b102a]/95 via-[#0b102a]/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end">
+                  <h3 className="text-white text-lg sm:text-xl font-bold leading-tight">{item.title}</h3>
+                  <p className="text-[#16f2b3] text-xs sm:text-sm mt-1 font-medium">Issued by {item.issuer}</p>
+                  <p className="text-[#d3d8e8] text-xs sm:text-sm mt-3 line-clamp-4 leading-relaxed">{item.description}</p>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Next button - outside the image */}
-          <button
-            aria-label="Next certificate"
-            onClick={nextSlide}
-            className="shrink-0 rounded-full bg-[#0f1430]/70 p-2.5 text-white shadow-[0_0_20px_rgba(139,92,246,0.35)] ring-1 ring-violet-500/40 transition hover:bg-violet-600/70"
-          >
-            <FaChevronRight />
-          </button>
-        </div>
-
-        {/* Indicators */}
-        <div className="mt-4 flex items-center justify-center gap-2">
-          {certificates.map((_, i) => (
-            <button
-              key={i}
-              aria-label={`Go to certificate ${i + 1}`}
-              onClick={() => setCurrent(i)}
-              className={`h-2 w-2 rounded-full transition-all ${
-                current === i ? 'w-6 bg-violet-500' : 'bg-violet-300/50 hover:bg-violet-400/80'
-              }`}
-            />
+              </div>
+            </SwiperSlide>
           ))}
-        </div>
+        </Swiper>
       </div>
     </div>
   );

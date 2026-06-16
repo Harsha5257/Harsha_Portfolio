@@ -95,9 +95,11 @@ export const TwitterIcon = ({ size = 24, className = "" }) => (
   </svg>
 );
 
-export default {
+const SocialIcons = {
   GithubIcon,
   LinkedInIcon,
   HackerRankIcon,
   TwitterIcon,
 };
+
+export default SocialIcons;
